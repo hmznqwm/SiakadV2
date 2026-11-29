@@ -365,7 +365,11 @@ $rbacPolicy = [
 ];
 
 if (!in_array($action, $publicApiActions, true)) {
-    $allowedRoles = $rbacPolicy[$action] ?? [];
+    // null = semua role yang sudah login boleh akses (hanya butuh auth).
+    // Array = hanya role tertentu yang boleh.
+    // Jika action TIDAK ada di $rbacPolicy, default ke null (any-auth),
+    // bukan [] yang akan menolak semua role.
+    $allowedRoles = array_key_exists($action, $rbacPolicy) ? $rbacPolicy[$action] : null;
     $currentSession = requireAuth($pdo, $input, $allowedRoles);
 }
 
