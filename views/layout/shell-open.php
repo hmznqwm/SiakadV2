@@ -2,7 +2,7 @@
       <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white transform -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out flex flex-col h-full shadow-sm">
           <div id="sidebarHeader" class="h-16 flex items-center justify-start px-4 overflow-hidden transition-all duration-300 shrink-0">
               <div id="sidebarBrand" class="flex items-center space-x-3 w-full transition-all duration-300">
-                  <img src="assets/img/logo.png" alt="Logo" class="w-10 h-10 object-contain shrink-0">
+                  <img src="assets/img/logo.png?v=2" alt="Logo" class="w-10 h-10 object-contain shrink-0">
                   <div class="sidebar-label whitespace-nowrap transition-all duration-300">
                       <h1 class="font-extrabold text-base tracking-tight text-gray-900 leading-none">SIAKAD V2</h1>
                       <span class="block text-[9px] font-semibold tracking-[0.22em] text-[#5b7aaa] uppercase mt-1">Sistem Informasi Akademik</span>

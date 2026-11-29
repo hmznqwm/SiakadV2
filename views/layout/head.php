@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SIAKAD V2</title>
-  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="icon" type="image/png" href="assets/img/logo.png?v=2">
   <meta name="theme-color" content="#1b2a4a" id="themeColorMeta">
 
   <!-- Preconnect: kurangi 1 round-trip DNS+TLS ke Google Fonts -->

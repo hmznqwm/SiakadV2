@@ -154,7 +154,7 @@
 
             <div class="relative z-10 px-10 xl:px-16">
                 <div class="blob-stagger blob-stagger-1 flex items-center gap-3 mb-12 relative -left-1">
-                    <img src="assets/img/logo.png" alt="Logo SIAKAD V2" class="w-14 h-14 object-contain shrink-0 drop-shadow">
+                    <img src="assets/img/logo.png?v=2" alt="Logo SIAKAD V2" class="w-14 h-14 object-contain shrink-0 drop-shadow">
                     <div class="flex flex-col items-start leading-tight text-left">
                         <span class="font-black tracking-[0.3em] text-sm text-white">SIAKAD V2</span>
                         <span class="text-[10px] font-semibold tracking-[0.18em] text-[#c3cee3] uppercase mt-1">Sistem Informasi Akademik</span>
