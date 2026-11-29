@@ -8,6 +8,8 @@
     .siakad-logo-box{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:transparent;color:#1b2a4a;transition:all .2s ease}
     .siakad-logo-box svg{width:32px;height:32px}
     html.dark .siakad-logo-box{background:transparent;color:#ffffff}
+    /* Sidebar brand dark mode */
+    html.dark #sidebarBrand h1 { color: #ffffff; }
   </style>
   <meta name="theme-color" content="#1b2a4a" id="themeColorMeta">
 
