@@ -32,17 +32,15 @@ CREATE TABLE IF NOT EXISTS `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Data Awal: password di-hash dengan password_hash(PASSWORD_DEFAULT / bcrypt)
--- PERBAIKAN KEAMANAN: password default diganti. Wajib ganti via aplikasi setelah install!
--- Password sementara untuk kedua akun: GantiPassword!2025
--- Hash bcrypt di bawah adalah hash dari 'GantiPassword!2025'
+-- Password default demo: admin -> admin123, bendahara -> bendahara123
 INSERT INTO `users` (`username`, `password`, `role`, `kelas`, `nip`, `nama`)
-VALUES ('admin', '$2b$10$qT3dFQVuAMDEfhb75cmG1ObtELFS3mYrpoevi4HsQ38MSgRx/IB5m', 'admin', '', '', 'Administrator')
+VALUES ('admin', '$2b$10$aQLoeoN97AFHKg7MKl2nluOjLOOlWKqKOa5Iv4p7LIfemwyYX1Lp.', 'admin', '', '', 'Administrator')
 ON DUPLICATE KEY UPDATE `username`=`username`;
 
 INSERT INTO `users` (`username`, `password`, `role`, `kelas`, `nip`, `nama`)
-VALUES ('bendahara', '$2b$10$QG98oot/.0LeJ1xlBeOwLuEpGvRRq5PctTi7epu/.EuU3CzgW0LRy', 'bendahara', '', '', 'Bendahara')
+VALUES ('bendahara', '$2b$10$AclDERpC3JNIOeMDKU7Jj.IFfYMpAdW.Y1iyr2FtKmUFDkoeyYVW.', 'bendahara', '', '', 'Bendahara')
 ON DUPLICATE KEY UPDATE `username`=`username`;
--- PENTING: Ganti password kedua akun di atas segera setelah instalasi!
+-- PENTING: Ganti password kedua akun di atas segera setelah instalasi produksi!
 
 -- ------------------------------------------------------------
 -- 2. TABEL SISWA (Data Induk Siswa)
