@@ -169,7 +169,30 @@ const NON_CRITICAL_ACTIONS = new Set([
   'getInfoGuru', 'getPerizinanSiswaList', 'getPerizinanList'
 ]);
 
+// Batasi koneksi API paralel agar tidak menabrak limit max_user_connections di shared hosting (InfinityFree)
+let _apiActiveCount = 0;
+const _apiWaitQueue = [];
+const _API_MAX_CONCURRENT = 2;
+
+function _acquireApiSlot() {
+  if (_apiActiveCount < _API_MAX_CONCURRENT) {
+    _apiActiveCount++;
+    return Promise.resolve();
+  }
+  return new Promise(resolve => _apiWaitQueue.push(resolve));
+}
+
+function _releaseApiSlot() {
+  const next = _apiWaitQueue.shift();
+  if (next) {
+    next();
+  } else {
+    _apiActiveCount = Math.max(0, _apiActiveCount - 1);
+  }
+}
+
 async function executeApiCall(action, args, onSuccess, onFailure) {
+  await _acquireApiSlot();
   try {
     const payload = { 
       action: action, 
@@ -177,11 +200,16 @@ async function executeApiCall(action, args, onSuccess, onFailure) {
       token: localStorage.getItem('siakad_token') || '', 
       ...mapArgsToAction(action, args) 
     };
-    const response = await fetch('api.php?action=' + action, {
+    const fetchOpts = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
-    });
+    };
+    let response = await fetch('api.php?action=' + action, fetchOpts);
+    if (response.status === 503) {
+      await new Promise(r => setTimeout(r, 350));
+      response = await fetch('api.php?action=' + action, fetchOpts);
+    }
     const res = await response.json();
     if (res && res.unauthorized === true) {
       if (NON_CRITICAL_ACTIONS.has(action)) {
@@ -218,6 +246,8 @@ async function executeApiCall(action, args, onSuccess, onFailure) {
   } catch (err) {
     console.error('API Call Error (' + action + '):', err);
     if (onFailure) onFailure(err);
+  } finally {
+    _releaseApiSlot();
   }
 }
 
