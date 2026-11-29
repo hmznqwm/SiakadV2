@@ -340,7 +340,7 @@
             <div class="blob-float-alt absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-[#3e5c8f]/30 blur-3xl"></div>
 
             <div class="relative z-10 px-10 xl:px-16">
-                <div class="blob-stagger blob-stagger-1 flex items-center gap-3.5 mb-12 relative -left-1">
+                <div class="blob-stagger blob-stagger-1 flex items-center mb-12 relative -left-1" style="gap: 16px;">
                     <div class="flex items-center justify-center shrink-0 text-white" aria-label="Logo SIAKAD V2">
                         <svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M22 10L12 5 2 10l10 5 10-5z"/>
