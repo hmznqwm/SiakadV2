@@ -1,5 +1,5 @@
 <div id="loginPage" class="relative min-h-screen lg:h-screen flex items-center justify-center bg-gradient-to-tr from-[#e8ecf4] via-[#f1f5f9] to-[#e2e8f0] dark:from-[#0f172a] dark:to-[#1e293b] bg-[length:220%_220%] animate-gradient-x login-bg-slow overflow-y-auto lg:overflow-hidden animate-fade-in p-4 sm:p-6 lg:p-8">
-    <!-- Modal kertas melayang landscape: desain selaras dengan kartu login SIAKAD V2 -->
+    <!-- Modal kertas melayang landscape: informasi login SIAKAD V2 -->
     <style>
         .login-sheet-backdrop {
             position: fixed;
@@ -9,108 +9,36 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
-            background: rgba(15, 23, 42, 0.5);
-            backdrop-filter: blur(6px);
-            animation: loginSheetFade .2s ease-out;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(5px);
+            animation: loginSheetFade .18s ease-out;
         }
         .login-sheet-card {
             width: 100%;
-            max-width: 780px;
-            border-radius: 28px;
+            max-width: 680px;
+            border-radius: 18px;
             background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 28px 60px -15px rgba(15, 23, 42, 0.32);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.24);
             overflow: hidden;
-            display: flex;
             color: #1e293b;
-            animation: loginSheetPop .24s cubic-bezier(.16, 1, .3, 1);
+            animation: loginSheetPop .22s cubic-bezier(.16, 1, .3, 1);
         }
         html.dark .login-sheet-card {
             background: #1e293b;
             border-color: rgba(71, 85, 105, 0.75);
-            box-shadow: 0 28px 65px -15px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 24px 55px -12px rgba(0, 0, 0, 0.6);
             color: #e2e8f0;
-        }
-        /* Panel kiri melengkung seperti kartu login */
-        .login-sheet-left {
-            width: 34%;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 28px 26px;
-            color: #ffffff;
-            background: linear-gradient(135deg, #23365e 0%, #1b2a4a 55%, #152238 100%);
-            border-radius: 0 110px 110px 0;
-            flex-shrink: 0;
-        }
-        .login-sheet-dots {
-            position: absolute;
-            inset: 0;
-            opacity: 0.08;
-            background-image: radial-gradient(circle at 1px 1px, #ffffff 1.5px, transparent 0);
-            background-size: 20px 20px;
-            pointer-events: none;
-        }
-        .login-sheet-glow-1 {
-            position: absolute;
-            top: -50px;
-            left: -50px;
-            width: 150px;
-            height: 150px;
-            border-radius: 9999px;
-            background: rgba(91, 122, 170, 0.28);
-            filter: blur(28px);
-            pointer-events: none;
-        }
-        .login-sheet-glow-2 {
-            position: absolute;
-            bottom: -60px;
-            right: -30px;
-            width: 160px;
-            height: 160px;
-            border-radius: 9999px;
-            background: rgba(62, 92, 143, 0.32);
-            filter: blur(30px);
-            pointer-events: none;
-        }
-        .login-sheet-brand {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-        .login-sheet-brand-title {
-            font-size: 18px;
-            font-weight: 800;
-            line-height: 1.25;
-            letter-spacing: -0.01em;
-            color: #ffffff;
-            margin: 0;
-        }
-        .login-sheet-brand-sub {
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: #a9bede;
-            margin: 0;
-        }
-        /* Panel kanan */
-        .login-sheet-right {
-            flex: 1;
-            min-width: 0;
-            padding: 20px 24px 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
         }
         .login-sheet-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            padding: 16px 22px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        html.dark .login-sheet-head {
+            border-bottom-color: rgba(51, 65, 85, 0.85);
         }
         .login-sheet-title {
             margin: 0;
@@ -125,7 +53,7 @@
         .login-sheet-close {
             width: 30px;
             height: 30px;
-            border-radius: 9px;
+            border-radius: 8px;
             border: none;
             background: transparent;
             color: #64748b;
@@ -147,13 +75,14 @@
             color: #ffffff;
         }
         .login-sheet-body {
+            padding: 20px 22px 22px;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
         }
         .login-role-box {
-            padding: 13px 15px;
-            border-radius: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
             border: 1px solid #e2e8f0;
             background: #f8fafc;
         }
@@ -165,7 +94,7 @@
             font-size: 13px;
             font-weight: 700;
             color: #1b2a4a;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
         }
         html.dark .login-role-name {
             color: #f8fafc;
@@ -174,7 +103,7 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
-            font-size: 12px;
+            font-size: 12.5px;
             color: #475569;
         }
         html.dark .login-role-creds {
@@ -182,7 +111,7 @@
         }
         .login-role-creds code {
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 600;
             padding: 1px 6px;
             border-radius: 5px;
@@ -195,12 +124,9 @@
             border-color: rgba(71, 85, 105, 0.75);
             color: #f8fafc;
         }
-        @media (max-width: 680px) {
-            .login-sheet-card { flex-direction: column; border-radius: 22px; }
-            .login-sheet-left { width: 100%; border-radius: 0 0 40px 40px; padding: 18px 20px; }
-            .login-sheet-brand { flex-direction: row; align-items: center; gap: 12px; }
-            .login-sheet-right { padding: 16px; }
-            .login-sheet-body { grid-template-columns: 1fr; }
+        @media (max-width: 600px) {
+            .login-sheet-body { grid-template-columns: 1fr; padding: 16px; }
+            .login-sheet-head { padding: 14px 16px; }
         }
         @keyframes loginSheetFade { from { opacity: 0; } to { opacity: 1; } }
         @keyframes loginSheetPop { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -208,62 +134,43 @@
 
     <div id="loginDemoNotice" class="login-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginSheetTitle" onclick="if(event.target===this) closeLoginDemoNotice()">
         <div class="login-sheet-card">
-            <div class="login-sheet-left">
-                <div class="login-sheet-dots"></div>
-                <div class="login-sheet-glow-1"></div>
-                <div class="login-sheet-glow-2"></div>
-                <div class="login-sheet-brand">
-                    <svg viewBox="0 0 24 24" style="width: 36px; height: 36px; color: #ffffff;" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M22 10L12 5 2 10l10 5 10-5z"/>
-                        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
-                        <path d="M22 10v6"/>
-                    </svg>
-                    <div>
-                        <p class="login-sheet-brand-sub">SIAKAD V2</p>
-                        <h3 class="login-sheet-brand-title">Akses Akun</h3>
-                    </div>
-                </div>
+            <div class="login-sheet-head">
+                <h3 id="loginSheetTitle" class="login-sheet-title">Informasi Login SIAKAD V2</h3>
+                <button type="button" class="login-sheet-close" onclick="closeLoginDemoNotice()" aria-label="Tutup" title="Tutup">
+                    <i class="fas fa-times text-sm"></i>
+                </button>
             </div>
 
-            <div class="login-sheet-right">
-                <div class="login-sheet-head">
-                    <h3 id="loginSheetTitle" class="login-sheet-title">Informasi Login</h3>
-                    <button type="button" class="login-sheet-close" onclick="closeLoginDemoNotice()" aria-label="Tutup" title="Tutup">
-                        <i class="fas fa-times text-sm"></i>
-                    </button>
+            <div class="login-sheet-body">
+                <div class="login-role-box">
+                    <div class="login-role-name">Admin</div>
+                    <div class="login-role-creds">
+                        <div>Username: <code>admin</code></div>
+                        <div>Password: <code>admin123</code></div>
+                    </div>
                 </div>
 
-                <div class="login-sheet-body">
-                    <div class="login-role-box">
-                        <div class="login-role-name">Admin</div>
-                        <div class="login-role-creds">
-                            <div>Username: <code>admin</code></div>
-                            <div>Password: <code>admin123</code></div>
-                        </div>
+                <div class="login-role-box">
+                    <div class="login-role-name">Bendahara</div>
+                    <div class="login-role-creds">
+                        <div>Username: <code>bendahara</code></div>
+                        <div>Password: <code>bendahara123</code></div>
                     </div>
+                </div>
 
-                    <div class="login-role-box">
-                        <div class="login-role-name">Bendahara</div>
-                        <div class="login-role-creds">
-                            <div>Username: <code>bendahara</code></div>
-                            <div>Password: <code>bendahara123</code></div>
-                        </div>
+                <div class="login-role-box">
+                    <div class="login-role-name">Guru</div>
+                    <div class="login-role-creds">
+                        <div>Username: <code>NIP</code></div>
+                        <div>Password: <code>NIP</code></div>
                     </div>
+                </div>
 
-                    <div class="login-role-box">
-                        <div class="login-role-name">Guru</div>
-                        <div class="login-role-creds">
-                            <div>Username: <code>NIP</code></div>
-                            <div>Password: <code>NIP</code></div>
-                        </div>
-                    </div>
-
-                    <div class="login-role-box">
-                        <div class="login-role-name">Siswa</div>
-                        <div class="login-role-creds">
-                            <div>Username: <code>NISN</code></div>
-                            <div>Password: <code>DDMMYYYY</code> / <code>NISN</code></div>
-                        </div>
+                <div class="login-role-box">
+                    <div class="login-role-name">Siswa</div>
+                    <div class="login-role-creds">
+                        <div>Username: <code>NISN</code></div>
+                        <div>Password: <code>DDMMYYYY</code> (tgl lahir) / <code>NISN</code></div>
                     </div>
                 </div>
             </div>
