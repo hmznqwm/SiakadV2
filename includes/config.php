@@ -36,6 +36,7 @@ if (!headers_sent()) {
 // ============================================================
 
 // ── Muat file .env jika tersedia (aman untuk shared hosting) ─
+$_dotEnv = [];
 $_envFile = dirname(__DIR__) . '/.env';
 if (is_file($_envFile) && is_readable($_envFile)) {
     foreach (file($_envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $_line) {
@@ -49,14 +50,23 @@ if (is_file($_envFile) && is_readable($_envFile)) {
         if (strlen($_v) >= 2 && (($_v[0] === '"' && $_v[-1] === '"') || ($_v[0] === "'" && $_v[-1] === "'"))) {
             $_v = substr($_v, 1, -1);
         }
-        if ($_k !== '' && getenv($_k) === false) {
-            putenv("$_k=$_v");
+        if ($_k !== '') {
+            $_dotEnv[$_k] = $_v;
             $_ENV[$_k] = $_v;
+            $_SERVER[$_k] = $_v;
+            if (function_exists('putenv')) {
+                @putenv("$_k=$_v");
+            }
         }
     }
     unset($_line, $_k, $_v);
 }
 unset($_envFile);
+
+$_envGet = static function (string $key, string $default = '') use ($_dotEnv): string {
+    $val = $_dotEnv[$key] ?? $_ENV[$key] ?? $_SERVER[$key] ?? (getenv($key) !== false ? getenv($key) : null);
+    return ($val !== null && $val !== '') ? (string)$val : $default;
+};
 
 // ── Deteksi lingkungan ──────────────────────────────────────
 $_host = $_SERVER['HTTP_HOST']   ?? '';
@@ -84,10 +94,10 @@ $_local_db_name = 'siakad_db';
 // PERBAIKAN KEAMANAN: hardcoded credential dihapus. Wajib isi via env
 // atau ganti string kosong di bawah dengan nilai aktual Anda.
 // JANGAN commit file ini ke repository publik jika sudah diisi.
-$_prod_db_host = getenv('DB_HOST') ?: '';   // contoh: 'sql211.infinityfree.com'
-$_prod_db_user = getenv('DB_USER') ?: '';   // contoh: 'if0_12345678'
-$_prod_db_pass = getenv('DB_PASS') ?: '';   // isi via env — JANGAN hardcode
-$_prod_db_name = getenv('DB_NAME') ?: '';   // contoh: 'if0_12345678_siakad_db'
+$_prod_db_host = $_envGet('DB_HOST');   // contoh: 'sql211.infinityfree.com'
+$_prod_db_user = $_envGet('DB_USER');   // contoh: 'if0_12345678'
+$_prod_db_pass = $_envGet('DB_PASS');   // isi via env — JANGAN hardcode
+$_prod_db_name = $_envGet('DB_NAME');   // contoh: 'if0_12345678_siakad_db'
 
 // ── Resolusi nilai aktif ─────────────────────────────────────
 $db_host = $_isLocal ? $_local_db_host : $_prod_db_host;
@@ -120,7 +130,7 @@ unset($_local_db_host, $_local_db_user, $_local_db_pass, $_local_db_name,
 // Kosongkan string ('') untuk menonaktifkan fitur ini.
 // PERBAIKAN KEAMANAN: set via env, jangan hardcode di sini.
 // ============================================================
-define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '');
+define('GOOGLE_CLIENT_ID', $_envGet('GOOGLE_CLIENT_ID'));
 
 // ============================================================
 // SMTP GMAIL — pengirim email OTP (Lupa Password)
@@ -130,11 +140,11 @@ define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '');
 // PERBAIKAN KEAMANAN: WAJIB set via environment variable.
 // Jangan hardcode credential SMTP di sini.
 // ============================================================
-define('SMTP_USER', getenv('SMTP_USER') ?: '');
-define('SMTP_PASS', getenv('SMTP_PASS') ?: '');
-define('SMTP_HOST', getenv('SMTP_HOST') ?: 'smtp.gmail.com');
-define('SMTP_PORT', (int)(getenv('SMTP_PORT') ?: 587));
-define('SMTP_SECURE', strtolower(getenv('SMTP_SECURE') ?: 'tls'));
+define('SMTP_USER', $_envGet('SMTP_USER'));
+define('SMTP_PASS', $_envGet('SMTP_PASS'));
+define('SMTP_HOST', $_envGet('SMTP_HOST', 'smtp.gmail.com'));
+define('SMTP_PORT', (int)$_envGet('SMTP_PORT', '587'));
+define('SMTP_SECURE', strtolower($_envGet('SMTP_SECURE', 'tls')));
 
 // ============================================================
 // MODE APLIKASI (set APP_ENV=production di hosting)
@@ -145,7 +155,9 @@ define('APP_IS_LOCAL', php_sapi_name() === 'cli'
     || str_contains($_SERVER['HTTP_HOST'] ?? '', 'localhost')
     || str_ends_with($_SERVER['HTTP_HOST'] ?? '', '.test')
     || str_ends_with($_SERVER['HTTP_HOST'] ?? '', '.local')
-    || (getenv('APP_ENV') === 'local'));
+    || ($_envGet('APP_ENV') === 'local'));
+
+unset($_dotEnv, $_envGet);
 
 // ============================================================
 // KONEKSI DATABASE
