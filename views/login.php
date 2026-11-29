@@ -1,5 +1,5 @@
 <div id="loginPage" class="relative min-h-screen lg:h-screen flex items-center justify-center bg-gradient-to-tr from-[#e8ecf4] via-[#f1f5f9] to-[#e2e8f0] dark:from-[#0f172a] dark:to-[#1e293b] bg-[length:220%_220%] animate-gradient-x login-bg-slow overflow-y-auto lg:overflow-hidden animate-fade-in p-4 sm:p-6 lg:p-8">
-    <!-- Modal kertas melayang landscape: panduan akun login SIAKAD V2 -->
+    <!-- Modal kertas melayang landscape: informasi login SIAKAD V2 -->
     <style>
         .login-sheet-backdrop {
             position: fixed;
@@ -9,99 +9,65 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
-            background: rgba(15, 23, 42, 0.48);
-            backdrop-filter: blur(6px);
-            animation: loginSheetFade .2s ease-out;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(5px);
+            animation: loginSheetFade .18s ease-out;
         }
         .login-sheet-card {
             width: 100%;
-            max-width: 780px;
-            border-radius: 22px;
+            max-width: 680px;
+            border-radius: 18px;
             background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.95);
-            box-shadow: 0 28px 60px -15px rgba(15, 23, 42, 0.28);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.24);
             overflow: hidden;
             color: #1e293b;
-            animation: loginSheetPop .24s cubic-bezier(.16, 1, .3, 1);
+            animation: loginSheetPop .22s cubic-bezier(.16, 1, .3, 1);
         }
         html.dark .login-sheet-card {
             background: #1e293b;
             border-color: rgba(71, 85, 105, 0.75);
-            box-shadow: 0 28px 65px -15px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 24px 55px -12px rgba(0, 0, 0, 0.6);
             color: #e2e8f0;
         }
         .login-sheet-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            padding: 18px 24px;
+            padding: 16px 22px;
             border-bottom: 1px solid #f1f5f9;
-            background: #f8fafc;
         }
         html.dark .login-sheet-head {
             border-bottom-color: rgba(51, 65, 85, 0.85);
-            background: rgba(15, 23, 42, 0.45);
-        }
-        .login-sheet-title-wrap {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .login-sheet-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #1b2a4a;
-            color: #ffffff;
-            flex-shrink: 0;
-        }
-        html.dark .login-sheet-icon {
-            background: #334155;
         }
         .login-sheet-title {
             margin: 0;
             font-size: 15px;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -0.01em;
             color: #0f172a;
         }
         html.dark .login-sheet-title {
             color: #ffffff;
         }
-        .login-sheet-sub {
-            margin: 2px 0 0;
-            font-size: 12px;
-            color: #64748b;
-        }
-        html.dark .login-sheet-sub {
-            color: #94a3b8;
-        }
         .login-sheet-close {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-            background: #ffffff;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
             color: #64748b;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all .15s ease;
-            flex-shrink: 0;
+            transition: background .15s ease, color .15s ease;
         }
         .login-sheet-close:hover {
             background: #f1f5f9;
             color: #0f172a;
-            border-color: #cbd5e1;
         }
         html.dark .login-sheet-close {
-            background: rgba(15, 23, 42, 0.55);
-            border-color: rgba(71, 85, 105, 0.8);
             color: #94a3b8;
         }
         html.dark .login-sheet-close:hover {
@@ -109,69 +75,35 @@
             color: #ffffff;
         }
         .login-sheet-body {
-            padding: 20px 24px;
+            padding: 20px 22px 22px;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
+            gap: 12px;
         }
         .login-role-box {
-            padding: 15px 16px;
-            border-radius: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
             border: 1px solid #e2e8f0;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-            transition: border-color .15s ease, box-shadow .15s ease;
-        }
-        .login-role-box:hover {
-            border-color: #cbd5e1;
-            box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.12);
+            background: #f8fafc;
         }
         html.dark .login-role-box {
             background: rgba(15, 23, 42, 0.45);
             border-color: rgba(51, 65, 85, 0.9);
         }
-        html.dark .login-role-box:hover {
-            border-color: rgba(100, 116, 139, 0.85);
-        }
-        .login-role-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .login-role-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
+        .login-role-name {
+            font-size: 13px;
             font-weight: 700;
             color: #1b2a4a;
+            margin-bottom: 8px;
         }
-        html.dark .login-role-badge {
-            color: #f1f5f9;
-        }
-        .login-role-tag {
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: #e8ecf4;
-            color: #1b2a4a;
-        }
-        html.dark .login-role-tag {
-            background: rgba(59, 130, 246, 0.18);
-            color: #93c5fd;
+        html.dark .login-role-name {
+            color: #f8fafc;
         }
         .login-role-creds {
             display: flex;
             flex-direction: column;
             gap: 4px;
-            font-size: 12px;
+            font-size: 12.5px;
             color: #475569;
         }
         html.dark .login-role-creds {
@@ -179,141 +111,68 @@
         }
         .login-role-creds code {
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 600;
             padding: 1px 6px;
             border-radius: 5px;
-            background: #f1f5f9;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             color: #0f172a;
         }
         html.dark .login-role-creds code {
             background: rgba(30, 41, 59, 0.95);
+            border-color: rgba(71, 85, 105, 0.75);
             color: #f8fafc;
         }
-        .login-role-btn {
-            align-self: flex-start;
-            margin-top: 2px;
-            padding: 6px 12px;
-            border-radius: 8px;
-            border: 1px solid #1b2a4a;
-            background: #1b2a4a;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            cursor: pointer;
-            transition: background .15s ease, transform .15s ease;
-        }
-        .login-role-btn:hover {
-            background: #23365e;
-            transform: translateY(-1px);
-        }
-        html.dark .login-role-btn {
-            background: #e2e8f0;
-            border-color: #e2e8f0;
-            color: #0f172a;
-        }
-        html.dark .login-role-btn:hover {
-            background: #ffffff;
-        }
-        .login-sheet-foot {
-            padding: 12px 24px;
-            border-top: 1px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            font-size: 11.5px;
-            color: #64748b;
-            background: #f8fafc;
-        }
-        html.dark .login-sheet-foot {
-            border-top-color: rgba(51, 65, 85, 0.85);
-            background: rgba(15, 23, 42, 0.45);
-            color: #94a3b8;
-        }
-        @media (max-width: 640px) {
+        @media (max-width: 600px) {
             .login-sheet-body { grid-template-columns: 1fr; padding: 16px; }
-            .login-sheet-head, .login-sheet-foot { padding: 14px 16px; }
+            .login-sheet-head { padding: 14px 16px; }
         }
         @keyframes loginSheetFade { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes loginSheetPop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes loginSheetPop { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
     </style>
 
     <div id="loginDemoNotice" class="login-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginSheetTitle" onclick="if(event.target===this) closeLoginDemoNotice()">
         <div class="login-sheet-card">
             <div class="login-sheet-head">
-                <div class="login-sheet-title-wrap">
-                    <div class="login-sheet-icon" aria-hidden="true">
-                        <i class="fas fa-key text-sm"></i>
-                    </div>
-                    <div>
-                        <h3 id="loginSheetTitle" class="login-sheet-title">Panduan Akun &amp; Cara Login SIAKAD V2</h3>
-                        <p class="login-sheet-sub">Pilih akun demo untuk mencoba langsung, atau ikuti format login Guru &amp; Siswa.</p>
-                    </div>
-                </div>
-                <button type="button" class="login-sheet-close" onclick="closeLoginDemoNotice()" aria-label="Tutup panduan login" title="Tutup">
+                <h3 id="loginSheetTitle" class="login-sheet-title">Informasi Login SIAKAD V2</h3>
+                <button type="button" class="login-sheet-close" onclick="closeLoginDemoNotice()" aria-label="Tutup" title="Tutup">
                     <i class="fas fa-times text-sm"></i>
                 </button>
             </div>
 
             <div class="login-sheet-body">
                 <div class="login-role-box">
-                    <div class="login-role-top">
-                        <span class="login-role-badge"><i class="fas fa-user-shield text-xs"></i> Administrator</span>
-                        <span class="login-role-tag">Demo Siap Pakai</span>
-                    </div>
+                    <div class="login-role-name">Admin</div>
                     <div class="login-role-creds">
                         <div>Username: <code>admin</code></div>
                         <div>Password: <code>admin123</code></div>
                     </div>
-                    <button type="button" class="login-role-btn" onclick="fillDemoLogin('admin','admin123')">
-                        <i class="fas fa-bolt mr-1"></i> Gunakan Akun Admin
-                    </button>
                 </div>
 
                 <div class="login-role-box">
-                    <div class="login-role-top">
-                        <span class="login-role-badge"><i class="fas fa-wallet text-xs"></i> Bendahara</span>
-                        <span class="login-role-tag">Demo Siap Pakai</span>
-                    </div>
+                    <div class="login-role-name">Bendahara</div>
                     <div class="login-role-creds">
                         <div>Username: <code>bendahara</code></div>
                         <div>Password: <code>bendahara123</code></div>
                     </div>
-                    <button type="button" class="login-role-btn" onclick="fillDemoLogin('bendahara','bendahara123')">
-                        <i class="fas fa-bolt mr-1"></i> Gunakan Akun Bendahara
-                    </button>
                 </div>
 
                 <div class="login-role-box">
-                    <div class="login-role-top">
-                        <span class="login-role-badge"><i class="fas fa-chalkboard-user text-xs"></i> Guru &amp; Wali Kelas</span>
-                        <span class="login-role-tag">Format Login</span>
-                    </div>
+                    <div class="login-role-name">Guru</div>
                     <div class="login-role-creds">
-                        <div>Username: <code>NIP</code> terdaftar</div>
-                        <div>Password default: <code>NIP</code> (atau akun dari Admin)</div>
+                        <div>Username: <code>NIP</code></div>
+                        <div>Password: <code>NIP</code></div>
                     </div>
                 </div>
 
                 <div class="login-role-box">
-                    <div class="login-role-top">
-                        <span class="login-role-badge"><i class="fas fa-user-graduate text-xs"></i> Siswa</span>
-                        <span class="login-role-tag">Format Login</span>
-                    </div>
+                    <div class="login-role-name">Siswa</div>
                     <div class="login-role-creds">
-                        <div>Username: <code>NISN</code> siswa aktif</div>
-                        <div>Password default: <code>DDMMYYYY</code> (tgl lahir) atau <code>NISN</code></div>
+                        <div>Username: <code>NISN</code></div>
+                        <div>Password: <code>DDMMYYYY</code> (tgl lahir) / <code>NISN</code></div>
                     </div>
                 </div>
-            </div>
-
-            <div class="login-sheet-foot">
-                <span><i class="fas fa-circle-info mr-1"></i> Untuk mencoba Guru/Siswa, tambahkan data di menu Admin terlebih dahulu.</span>
-                <button type="button" onclick="closeLoginDemoNotice()" style="font-weight:700;color:#1b2a4a;background:transparent;border:none;cursor:pointer;white-space:nowrap;" class="dark:text-blue-300">
-                    Tutup &amp; Masuk &rarr;
-                </button>
             </div>
         </div>
     </div>
@@ -322,14 +181,6 @@
         function closeLoginDemoNotice() {
             var el = document.getElementById('loginDemoNotice');
             if (el) el.style.display = 'none';
-        }
-        function fillDemoLogin(u, p) {
-            var uEl = document.getElementById('username');
-            var pEl = document.getElementById('password');
-            if (uEl) uEl.value = u;
-            if (pEl) pEl.value = p;
-            closeLoginDemoNotice();
-            if (pEl) pEl.focus();
         }
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') closeLoginDemoNotice();
