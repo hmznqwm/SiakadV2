@@ -113,8 +113,6 @@ require_once 'includes/config.php';
         $checkRef = $pdo->query("SELECT COUNT(*) FROM `ref_nisn`")->fetchColumn();
         if ((int)$checkRef === 0) {
             $seeds = [
-                ['3055941306', 'Euis Trihartati', 'Hamizan Qowiem'],
-                ['3055949999', 'Euis Trihartati', 'Ppppp'],
                 ['0123456789', 'Siti', 'Ahmad Fauzi'],
                 ['0098765432', 'Budi', 'Budi Handoko']
             ];
