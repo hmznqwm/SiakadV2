@@ -91,6 +91,7 @@ switch ($action) {
             break;
 
         case 'addStudent':
+            requireAuth($pdo, $input, ['admin', 'bendahara']);
             $studentData = $input['siswaData'] ?? $input['studentData'] ?? $input;
             $nisnVal = trim($studentData['nisn'] ?? $studentData['NISN'] ?? '');
             $check = $pdo->prepare("SELECT id FROM siswa WHERE nisn = ?");
@@ -115,6 +116,7 @@ switch ($action) {
             break;
 
         case 'updateStudent':
+            requireAuth($pdo, $input, ['admin', 'bendahara']);
             $studentId = $input['id'] ?? $input['ID'] ?? $input['siswaId'] ?? '';
             $studentData = $input['siswaData'] ?? $input['studentData'] ?? $input;
             $stmt = $pdo->prepare("UPDATE siswa SET nama = ?, nisn = ?, kelas = ?, email = ?, no_hp = ? WHERE id = ?");
@@ -130,6 +132,7 @@ switch ($action) {
             break;
 
         case 'deleteStudent':
+            requireAuth($pdo, $input, ['admin', 'bendahara']);
             $studentId = (string)($input['id'] ?? $input['ID'] ?? $input['siswaId'] ?? '');
             $stmt = $pdo->prepare('DELETE FROM siswa WHERE id = ?');
             $stmt->execute([$studentId]);
@@ -138,6 +141,7 @@ switch ($action) {
             break;
 
         case 'deleteStudentsBulk':
+            requireAuth($pdo, $input, ['admin', 'bendahara']);
             $ids = $input['ids'] ?? $input['nisnArray'] ?? $input['idArray'] ?? [];
             if (is_array($ids) && count($ids) > 0) {
                 $ids = array_map('strval', $ids);
@@ -150,6 +154,7 @@ switch ($action) {
             break;
 
         case 'addBill':
+            requireAuth($pdo, $input, ['admin', 'bendahara']);
             $billData = $input['billData'] ?? $input;
             // ANTI TAGIHAN GANDA: tolak jika entri identik sudah ada hari ini
             // (nama sama + nominal sama + jatuh tempo sama + dibuat tgl sama).

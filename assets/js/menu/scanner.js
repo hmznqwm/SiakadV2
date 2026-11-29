@@ -422,7 +422,7 @@ function loadScanAbsensi() {
     function setScanMode(mode) {}
     function loadAbsensi(defaultTab = 'siswa') {
         setActiveMenu('Absensi');
-        showView('view-absensi');
+        showView(defaultTab === 'guru' ? 'view-scanner-guru' : 'view-scanner');
         switchAbsensiTab(defaultTab);
     }
     function switchAbsensiTab(tab) {
@@ -851,7 +851,7 @@ function onScanSuccess(decodedText) {
         isScanning = false;
         scanMode = 'guru';
         setActiveMenu('Absensi');
-        showView('view-absensi');
+        showView('view-scanner-guru');
         switchAbsensiTab('guru');
         stopPolling();
         cekStatusAlfaOtomatisGuru();

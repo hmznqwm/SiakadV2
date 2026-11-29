@@ -143,6 +143,7 @@ switch ($action) {
             break;
 
         case 'updateStatusPerizinanSiswa':
+            requireAuth($pdo, $input, ['admin', 'guru', 'walikelas']);
             $id = $input['id'] ?? $input['rowId'] ?? null;
             $status = $input['statusIzin'] ?? $input['status'] ?? 'Disetujui';
             $catatan = $input['catatanAdmin'] ?? $input['catatan'] ?? '';
@@ -186,12 +187,18 @@ switch ($action) {
             break;
 
         case 'deletePerizinanSiswa':
+            $sessDelIz = requireAuth($pdo, $input, ['admin', 'guru', 'walikelas', 'siswa']);
             $id = $input['id'] ?? $input['rowId'] ?? $_GET['id'] ?? null;
             if ($id) {
+                $pz = $pdo->prepare("SELECT * FROM perizinan_siswa WHERE id = ?");
+                $pz->execute([$id]);
+                $pRow = $pz->fetch();
+                if ($sessDelIz['role'] === 'siswa') {
+                    if (!$pRow || trim($pRow['nisn'] ?? '') !== $sessDelIz['identifier'] || ($pRow['status_izin'] ?? '') !== 'Menunggu') {
+                        sendJson(['success' => false, 'message' => 'Akses ditolak: izin tidak ditemukan atau sudah diproses.']);
+                    }
+                }
                 try {
-                    $pz = $pdo->prepare("SELECT * FROM perizinan_siswa WHERE id = ?");
-                    $pz->execute([$id]);
-                    $pRow = $pz->fetch();
                     if ($pRow) {
                         $delAbs = $pdo->prepare("DELETE FROM absensi WHERE (TRIM(nisn) = TRIM(?) OR TRIM(nama) = TRIM(?)) AND tanggal = ? AND status IN ('Sakit', 'Izin')");
                         $delAbs->execute([trim($pRow['nisn'] ?? ''), trim($pRow['nama_siswa'] ?? ''), $pRow['tanggal']]);
@@ -329,6 +336,7 @@ switch ($action) {
             break;
 
         case 'updateStatusPerizinan':
+            requireAuth($pdo, $input, ['admin']);
             $id = $input['id'] ?? $input['rowId'] ?? null;
             $status = $input['status'] ?? $input['statusIzin'] ?? 'Menunggu';
             $catatan = $input['catatan'] ?? $input['catatanAdmin'] ?? '';

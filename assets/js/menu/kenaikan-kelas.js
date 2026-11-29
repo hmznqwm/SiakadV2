@@ -405,7 +405,7 @@ function handleArchiveAndReset() {
                         hideLoading();
                         showAlert('error', 'Gagal server: ' + err);
                     })
-                    .archiveAndReset(backupName); 
+                    .archiveAndResetYear(backupName); 
             }
         });
     }

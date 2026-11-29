@@ -57,13 +57,14 @@ switch ($action) {
                 // PERBAIKAN KEAMANAN: validasi MIME type sesungguhnya (bukan hanya ekstensi nama file)
                 $finfo = new finfo(FILEINFO_MIME_TYPE);
                 $detectedMime = $finfo->buffer($raw);
-                $allowedMimes = ['image/jpeg', 'image/png', 'application/pdf'];
-                if (!in_array($detectedMime, $allowedMimes, true)) {
+                $allowedMimes = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'application/pdf' => 'pdf'];
+                if (!isset($allowedMimes[$detectedMime])) {
                     sendJson(['success' => false, 'message' => 'Tipe file tidak diizinkan. Hanya JPG, PNG, PDF.']);
                 }
+                $safeExt = $allowedMimes[$detectedMime];
                 $uploadDir = __DIR__ . '/uploads/pendaftar';
                 if (!is_dir($uploadDir)) { @mkdir($uploadDir, 0775, true); }
-                $berkasPath = 'uploads/pendaftar/' . bin2hex(random_bytes(12)) . '.' . $ext; // KEAMANAN: nama acak, bukan timestamp
+                $berkasPath = 'uploads/pendaftar/' . bin2hex(random_bytes(12)) . '.' . $safeExt; // KEAMANAN: nama acak & ekstensi dari MIME
                 if (file_put_contents(__DIR__ . '/' . $berkasPath, $raw) === false) {
                     sendJson(['success' => false, 'message' => 'Gagal menyimpan berkas, coba lagi']);
                 }

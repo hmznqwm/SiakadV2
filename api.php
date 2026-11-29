@@ -195,9 +195,9 @@ if (!preg_match('/^[a-zA-Z0-9_]{1,60}$/', $action)) {
         $originHost = parse_url($origin, PHP_URL_HOST) ?? '';
         $refererHost = parse_url($referer, PHP_URL_HOST) ?? '';
 
-        // Untuk loginGoogle, pastikan request berasal dari domain yang sama jika Origin dikirimkan browser
+        // Untuk loginGoogle, pastikan request berasal dari domain yang sama persis jika Origin dikirimkan browser
         if ($action === 'loginGoogle' && $origin !== '') {
-            if ($originHost !== $host && !str_contains($host, $originHost)) {
+            if ($originHost !== $host) {
                 header('Content-Type: application/json; charset=utf-8');
                 http_response_code(403);
                 echo json_encode(['success' => false, 'message' => 'Permintaan ditolak: origin tidak valid.']);
@@ -205,9 +205,9 @@ if (!preg_match('/^[a-zA-Z0-9_]{1,60}$/', $action)) {
             }
         }
 
-        // Blokir action non-publik jika origin ada dan tidak cocok, DAN referer tidak cocok
+        // Blokir action non-publik jika origin/referer ada dan tidak cocok persis dengan host
         if (!in_array($action, $publicActions, true)) {
-            if ($origin !== '' && $originHost !== $host && $refererHost !== $host) {
+            if (($origin !== '' && $originHost !== $host) || ($origin === '' && $referer !== '' && $refererHost !== $host)) {
                 header('Content-Type: application/json; charset=utf-8');
                 http_response_code(403);
                 echo json_encode(['success' => false, 'message' => 'Permintaan ditolak: origin tidak valid.']);
@@ -253,6 +253,8 @@ if (isset($restrictedReadActions[$action])) {
 $adminOnlyActions = [
     'addSiswa','updateSiswa','deleteSiswa','deleteMultipleSiswa','importSiswaBulk',
     'addGuru','updateGuru','deleteGuru','deleteMultipleGuru','importGuruBulk','importProfilGuruBulk',
+    'addProfilGuru','updateProfilGuru','setGuruMengajarList','setKelasWali',
+    'updateAbsensiGuruEntryByDate','deleteAbsensiGuruEntry','updateStatusPerizinan',
     'addKelas','updateKelas','setWaliKelas','deleteKelas','addMapel','updateMapel','deleteMapel',
     'addJadwal','updateJadwal','deleteMultipleJadwal','bersihkanDuplikatJadwal','importJadwalBulk',
     'addPrestasi','updatePrestasi','deletePrestasi','deleteMultiplePrestasi','importPrestasiBulk',
