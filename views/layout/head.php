@@ -2,11 +2,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SIAKAD V2</title>
-  <link rel="icon" type="image/png" href="assets/img/logo.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=4">
+  <link rel="alternate icon" type="image/png" href="assets/img/logo.png?v=4">
   <style>
-    .siakad-logo-box{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px solid rgba(27,42,74,0.22);color:#1b2a4a;transition:all .2s ease}
+    .siakad-logo-box{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px solid rgba(27,42,74,0.38);color:#1b2a4a;transition:all .2s ease}
     .siakad-logo-box svg{width:22px;height:22px}
-    html.dark .siakad-logo-box{background:transparent;border-color:rgba(255,255,255,0.32);color:#ffffff}
+    html.dark .siakad-logo-box{background:transparent;border-color:rgba(255,255,255,0.38);color:#ffffff}
   </style>
   <meta name="theme-color" content="#1b2a4a" id="themeColorMeta">
 
