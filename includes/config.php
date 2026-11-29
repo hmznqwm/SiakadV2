@@ -35,6 +35,29 @@ if (!headers_sent()) {
 //     Isi $_prod_db_* di bagian "NILAI FALLBACK" di bawah.
 // ============================================================
 
+// ── Muat file .env jika tersedia (aman untuk shared hosting) ─
+$_envFile = dirname(__DIR__) . '/.env';
+if (is_file($_envFile) && is_readable($_envFile)) {
+    foreach (file($_envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $_line) {
+        $_line = trim($_line);
+        if ($_line === '' || str_starts_with($_line, '#') || !str_contains($_line, '=')) {
+            continue;
+        }
+        [$_k, $_v] = explode('=', $_line, 2);
+        $_k = trim($_k);
+        $_v = trim($_v);
+        if (strlen($_v) >= 2 && (($_v[0] === '"' && $_v[-1] === '"') || ($_v[0] === "'" && $_v[-1] === "'"))) {
+            $_v = substr($_v, 1, -1);
+        }
+        if ($_k !== '' && getenv($_k) === false) {
+            putenv("$_k=$_v");
+            $_ENV[$_k] = $_v;
+        }
+    }
+    unset($_line, $_k, $_v);
+}
+unset($_envFile);
+
 // ── Deteksi lingkungan ──────────────────────────────────────
 $_host = $_SERVER['HTTP_HOST']   ?? '';
 $_addr = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
