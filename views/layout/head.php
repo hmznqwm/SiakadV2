@@ -6,7 +6,7 @@
   <style>
     .siakad-logo-box{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px solid rgba(27,42,74,0.22);color:#1b2a4a;transition:all .2s ease}
     .siakad-logo-box svg{width:22px;height:22px}
-    html.dark .siakad-logo-box{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.25);color:#ffffff}
+    html.dark .siakad-logo-box{background:transparent;border-color:rgba(255,255,255,0.32);color:#ffffff}
   </style>
   <meta name="theme-color" content="#1b2a4a" id="themeColorMeta">
 
