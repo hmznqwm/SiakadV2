@@ -1,4 +1,138 @@
 <div id="loginPage" class="relative min-h-screen lg:h-screen flex items-center justify-center bg-gradient-to-tr from-[#e8ecf4] via-[#f1f5f9] to-[#e2e8f0] dark:from-[#0f172a] dark:to-[#1e293b] bg-[length:220%_220%] animate-gradient-x login-bg-slow overflow-y-auto lg:overflow-hidden animate-fade-in p-4 sm:p-6 lg:p-8">
+    <!-- Notifikasi melayang landscape: info akun demo & cara login -->
+    <style>
+        .login-demo-notice {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            width: calc(100% - 24px);
+            max-width: 980px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(203, 213, 225, 0.85);
+            box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.14);
+            backdrop-filter: blur(10px);
+            color: #334155;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        html.dark .login-demo-notice {
+            background: rgba(30, 41, 59, 0.94);
+            border-color: rgba(71, 85, 105, 0.7);
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.5);
+            color: #cbd5e1;
+        }
+        .login-demo-items {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 14px;
+            min-width: 0;
+        }
+        .login-demo-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .login-demo-role {
+            font-weight: 700;
+            color: #1b2a4a;
+        }
+        html.dark .login-demo-role {
+            color: #f8fafc;
+        }
+        .login-demo-fill {
+            cursor: pointer;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            color: #1e293b;
+            transition: background .15s, border-color .15s;
+        }
+        .login-demo-fill:hover {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+        html.dark .login-demo-fill {
+            background: rgba(15, 23, 42, 0.7);
+            border-color: rgba(71, 85, 105, 0.8);
+            color: #e2e8f0;
+        }
+        html.dark .login-demo-fill:hover {
+            background: rgba(15, 23, 42, 0.95);
+        }
+        .login-demo-sep {
+            width: 1px;
+            height: 14px;
+            background: rgba(148, 163, 184, 0.35);
+        }
+        .login-demo-close {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: background .15s, color .15s;
+        }
+        .login-demo-close:hover {
+            background: rgba(148, 163, 184, 0.16);
+            color: #0f172a;
+        }
+        html.dark .login-demo-close {
+            color: #94a3b8;
+        }
+        html.dark .login-demo-close:hover {
+            background: rgba(148, 163, 184, 0.16);
+            color: #ffffff;
+        }
+        @media (max-width: 767px) {
+            .login-demo-sep { display: none; }
+            .login-demo-notice { align-items: flex-start; padding: 10px 12px; }
+        }
+    </style>
+    <div id="loginDemoNotice" class="login-demo-notice" role="region" aria-label="Informasi Akun Login">
+        <div class="login-demo-items">
+            <span class="login-demo-item">
+                <span class="login-demo-role">Admin:</span>
+                <button type="button" class="login-demo-fill" title="Klik untuk isi akun Admin" onclick="document.getElementById('username').value='admin';document.getElementById('password').value='admin123';">admin / admin123</button>
+            </span>
+            <span class="login-demo-sep" aria-hidden="true"></span>
+            <span class="login-demo-item">
+                <span class="login-demo-role">Bendahara:</span>
+                <button type="button" class="login-demo-fill" title="Klik untuk isi akun Bendahara" onclick="document.getElementById('username').value='bendahara';document.getElementById('password').value='bendahara123';">bendahara / bendahara123</button>
+            </span>
+            <span class="login-demo-sep" aria-hidden="true"></span>
+            <span class="login-demo-item">
+                <span class="login-demo-role">Guru:</span>
+                <span>username &amp; password = <strong>NIP</strong></span>
+            </span>
+            <span class="login-demo-sep" aria-hidden="true"></span>
+            <span class="login-demo-item">
+                <span class="login-demo-role">Siswa:</span>
+                <span><strong>NISN</strong> &amp; password <strong>Tgl Lahir (DDMMYYYY)</strong> / NISN</span>
+            </span>
+        </div>
+        <button type="button" class="login-demo-close" onclick="document.getElementById('loginDemoNotice').style.display='none'" aria-label="Tutup informasi login" title="Tutup">
+            <i class="fas fa-times text-xs"></i>
+        </button>
+    </div>
     <!-- Kartu login: form kiri, panel biru kanan -->
     <div class="w-full max-w-[980px] min-h-[540px] bg-white dark:bg-slate-800 rounded-[36px] shadow-2xl shadow-slate-300/70 dark:shadow-black/60 border border-slate-200/70 dark:border-slate-700/60 flex flex-col lg:flex-row overflow-hidden relative">
 
