@@ -221,11 +221,9 @@ if (!preg_match('/^[a-zA-Z0-9_]{1,60}$/', $action)) {
 require_once __DIR__ . '/includes/api/helpers.php';
 
 // ============================================================
-// CENTRAL AUTHENTICATION GATE
-// Semua action API harus melewati autentikasi server-side,
-// kecuali action yang memang diperlukan sebelum login.
-// Handler tetap bertanggung jawab atas authorization/ownership
-// yang lebih spesifik.
+// CENTRAL AUTHENTICATION & UNIFIED RBAC POLICY
+// Semua kontrol akses role per action didefinisikan terpusat di sini.
+// Handler tetap bertanggung jawab atas kepemilikan/scope data (row-level).
 // ============================================================
 $publicApiActions = [
     'login', 'loginGoogle', 'logout',
@@ -233,38 +231,142 @@ $publicApiActions = [
     'getAppConfig', 'getModeAbsen', 'validateNisn',
     'submitPendaftaran',
 ];
+
+$adminRoles      = ['admin'];
+$keuanganRoles   = ['admin', 'bendahara'];
+$akademikRoles   = ['admin', 'guru', 'walikelas'];
+$scanRoles       = ['admin', 'guru', 'walikelas', 'scanner'];
+$inventarisRoles = ['admin', 'kepsek', 'pencatat'];
+
+$rbacPolicy = [
+    // Siswa & Alumni
+    'getSiswaList'             => ['admin', 'guru', 'walikelas', 'kepsek', 'wakel'],
+    'addSiswa'                 => $adminRoles,
+    'updateSiswa'              => $adminRoles,
+    'deleteSiswa'              => $adminRoles,
+    'deleteMultipleSiswa'      => $adminRoles,
+    'importSiswaBulk'          => $adminRoles,
+    'processIndividualPromotion' => $adminRoles,
+    'processGradePromotion'    => $adminRoles,
+    'getAlumniList'            => ['admin', 'kepsek'],
+    'getAlumniDetail'          => ['admin', 'kepsek'],
+    'deleteAlumni'             => $adminRoles,
+    'deleteMultipleAlumni'     => $adminRoles,
+
+    // Guru & User
+    'getGuruList'              => $akademikRoles,
+    'addGuru'                  => $adminRoles,
+    'updateGuru'               => $adminRoles,
+    'deleteGuru'               => $adminRoles,
+    'deleteMultipleGuru'       => $adminRoles,
+    'importGuruBulk'           => $adminRoles,
+    'addProfilGuru'            => $adminRoles,
+    'updateProfilGuru'         => $adminRoles,
+    'deleteProfilGuru'         => $adminRoles,
+    'deleteMultipleProfilGuru' => $adminRoles,
+    'importProfilGuruBulk'     => $adminRoles,
+    'setGuruMengajarList'      => $adminRoles,
+    'setKelasWali'             => $adminRoles,
+    'syncGuruRoles'            => $adminRoles,
+
+    // Kelas, Mapel, Jadwal
+    'addKelas'                 => $adminRoles,
+    'updateKelas'              => $adminRoles,
+    'setWaliKelas'             => $adminRoles,
+    'deleteKelas'              => $adminRoles,
+    'addMapel'                 => $adminRoles,
+    'updateMapel'              => $adminRoles,
+    'deleteMapel'              => $adminRoles,
+    'addJadwal'                => $adminRoles,
+    'updateJadwal'             => $adminRoles,
+    'deleteMultipleJadwal'     => $adminRoles,
+    'bersihkanDuplikatJadwal'  => $adminRoles,
+    'importJadwalBulk'         => $adminRoles,
+
+    // Absensi & Hari Libur & Konfigurasi
+    'scanAbsensi'              => $scanRoles,
+    'scanAbsensiGuru'          => $scanRoles,
+    'batchScanAbsensi'         => $scanRoles,
+    'submitDaftarHadirGuru'    => ['admin', 'guru', 'walikelas', 'kepsek', 'wakel', 'scanner'],
+    'updateAbsensiGuruEntryByDate' => $adminRoles,
+    'deleteAbsensiGuruEntry'   => $adminRoles,
+    'addHariLiburRange'        => $adminRoles,
+    'addHariLibur'             => $adminRoles,
+    'updateHariLibur'          => $adminRoles,
+    'deleteHariLibur'          => $adminRoles,
+    'importHariLiburBulk'      => $adminRoles,
+    'saveAppConfig'            => $adminRoles,
+    'setModeAbsen'             => $adminRoles,
+
+    // Nilai
+    'addNilai'                 => $akademikRoles,
+    'updateNilai'              => $akademikRoles,
+    'deleteNilai'              => $akademikRoles,
+    'deleteMultipleNilai'      => $akademikRoles,
+    'importNilaiBulk'          => $akademikRoles,
+    'addNilaiKolom'            => $akademikRoles,
+    'deleteNilaiKolom'         => $akademikRoles,
+
+    // Perizinan
+    'updateStatusPerizinanSiswa' => $akademikRoles,
+    'deletePerizinanSiswa'     => ['admin', 'guru', 'walikelas', 'siswa'],
+    'updateStatusPerizinan'      => $adminRoles,
+    'deletePerizinan'          => $akademikRoles,
+
+    // Prestasi & Inventaris
+    'getPrestasiList'          => $inventarisRoles,
+    'addPrestasi'              => $adminRoles,
+    'updatePrestasi'           => $adminRoles,
+    'deletePrestasi'           => $adminRoles,
+    'deleteMultiplePrestasi'   => $adminRoles,
+    'importPrestasiBulk'       => $adminRoles,
+    'getInventarisList'        => $inventarisRoles,
+    'addInventaris'            => $adminRoles,
+    'updateInventaris'         => $adminRoles,
+    'deleteInventaris'         => $adminRoles,
+    'deleteMultipleInventaris' => $adminRoles,
+    'importInventarisBulk'     => $adminRoles,
+
+    // Pendaftaran Siswa Baru
+    'getPendaftarList'         => $adminRoles,
+    'setStatusPendaftar'       => $adminRoles,
+    'assignKelasPendaftar'     => $adminRoles,
+    'setStatusPendaftarMasal'  => $adminRoles,
+    'hapusPendaftar'           => $adminRoles,
+    'hapusPendaftarMasal'      => $adminRoles,
+
+    // Keuangan & Tabungan (SIKAS)
+    'getStudents'              => $keuanganRoles,
+    'getBills'                 => ['admin', 'bendahara', 'siswa', 'alumni'],
+    'getTransactions'          => $keuanganRoles,
+    'addStudent'               => $keuanganRoles,
+    'updateStudent'            => $keuanganRoles,
+    'deleteStudent'            => $keuanganRoles,
+    'deleteStudentsBulk'       => $keuanganRoles,
+    'addBill'                  => $keuanganRoles,
+    'updateBillStatus'         => $keuanganRoles,
+    'deleteBill'               => $keuanganRoles,
+    'deleteTransaction'        => $keuanganRoles,
+    'getMasterTagihan'         => $keuanganRoles,
+    'addMasterTagihan'         => $keuanganRoles,
+    'updateMasterTagihan'      => $keuanganRoles,
+    'deleteMasterTagihan'      => $keuanganRoles,
+    'generateBulkBills'        => $keuanganRoles,
+    'processPayment'           => $keuanganRoles,
+    'getDashboardStats'        => $keuanganRoles,
+    'getTabunganList'          => $keuanganRoles,
+    'tabunganTransaksi'        => $keuanganRoles,
+    'getTabunganRiwayat'       => $keuanganRoles,
+    'hapusTabungan'            => $keuanganRoles,
+    'hapusTabunganMasal'       => $keuanganRoles,
+
+    // Tahun Ajaran
+    'archiveAndResetYear'      => $adminRoles,
+];
+
 if (!in_array($action, $publicApiActions, true)) {
-    requireAuth($pdo, $input);
-}
-
-// Akses data sensitif: batasi role yang memang memerlukannya.
-$restrictedReadActions = [
-    'getSiswaList' => ['admin','guru','walikelas','kepsek','wakel'],
-    'getPrestasiList' => ['admin'],
-    'getInventarisList' => ['admin'],
-    'getAlumniList' => ['admin'],
-    'getAlumniDetail' => ['admin'],
-];
-if (isset($restrictedReadActions[$action])) {
-    requireAuth($pdo, $input, $restrictedReadActions[$action]);
-}
-
-// Action administrasi yang mengubah data master wajib admin.
-$adminOnlyActions = [
-    'addSiswa','updateSiswa','deleteSiswa','deleteMultipleSiswa','importSiswaBulk',
-    'addGuru','updateGuru','deleteGuru','deleteMultipleGuru','importGuruBulk','importProfilGuruBulk',
-    'addProfilGuru','updateProfilGuru','setGuruMengajarList','setKelasWali',
-    'updateAbsensiGuruEntryByDate','deleteAbsensiGuruEntry','updateStatusPerizinan',
-    'addKelas','updateKelas','setWaliKelas','deleteKelas','addMapel','updateMapel','deleteMapel',
-    'addJadwal','updateJadwal','deleteMultipleJadwal','bersihkanDuplikatJadwal','importJadwalBulk',
-    'addPrestasi','updatePrestasi','deletePrestasi','deleteMultiplePrestasi','importPrestasiBulk',
-    'addInventaris','updateInventaris','deleteInventaris','deleteMultipleInventaris','importInventarisBulk',
-    'processIndividualPromotion','processGradePromotion','deleteAlumni','deleteMultipleAlumni',
-    'setStatusPendaftar','assignKelasPendaftar','setStatusPendaftarMasal','hapusPendaftar','hapusPendaftarMasal',
-    'archiveAndResetYear','saveAppConfig','setModeAbsen','addHariLiburRange','addHariLibur','updateHariLibur','deleteHariLibur','importHariLiburBulk'
-];
-if (in_array($action, $adminOnlyActions, true)) {
-    $adminSess = requireAuth($pdo, $input, ['admin']);
+    $allowedRoles = $rbacPolicy[$action] ?? [];
+    $currentSession = requireAuth($pdo, $input, $allowedRoles);
 }
 
 try {
