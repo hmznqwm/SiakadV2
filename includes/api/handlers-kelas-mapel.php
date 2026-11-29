@@ -4,7 +4,6 @@ switch ($action) {
         case 'getDaftarKelas':
             $stmt = $pdo->query("SELECT DISTINCT nama_kelas AS nama FROM kelas_master UNION SELECT DISTINCT kelas AS nama FROM siswa WHERE status_siswa='aktif' AND kelas IS NOT NULL AND kelas != '' ORDER BY 1 ASC");
             $kelases = $stmt->fetchAll(PDO::FETCH_COLUMN);
-            if (empty($kelases)) $kelases = ['1A', '1B', '2A', '2B', '3A', '3B'];
             sendJson(['success' => true, 'data' => $kelases]);
             break;
 
