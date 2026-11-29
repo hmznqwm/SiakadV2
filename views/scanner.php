@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Scan QR - SIAKAD</title>
-<link rel="icon" type="image/png" href="../assets/img/logo.png?v=2">
+<link rel="icon" type="image/png" href="../assets/img/logo.png?v=3">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0f172a;color:white;font-family:'Segoe UI',system-ui,sans-serif;

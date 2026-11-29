@@ -2,7 +2,13 @@
       <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white transform -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out flex flex-col h-full shadow-sm">
           <div id="sidebarHeader" class="h-16 flex items-center justify-start px-4 overflow-hidden transition-all duration-300 shrink-0">
               <div id="sidebarBrand" class="flex items-center space-x-3 w-full transition-all duration-300">
-                  <img src="assets/img/logo.png?v=2" alt="Logo" class="w-10 h-10 object-contain shrink-0">
+                  <div class="siakad-logo-box shrink-0" aria-label="Logo SIAKAD V2">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+                          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+                          <path d="M22 10v6"/>
+                      </svg>
+                  </div>
                   <div class="sidebar-label whitespace-nowrap transition-all duration-300">
                       <h1 class="font-extrabold text-base tracking-tight text-gray-900 leading-none">SIAKAD V2</h1>
                       <span class="block text-[9px] font-semibold tracking-[0.22em] text-[#5b7aaa] uppercase mt-1">Sistem Informasi Akademik</span>

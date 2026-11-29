@@ -154,7 +154,13 @@
 
             <div class="relative z-10 px-10 xl:px-16">
                 <div class="blob-stagger blob-stagger-1 flex items-center gap-3 mb-12 relative -left-1">
-                    <img src="assets/img/logo.png?v=2" alt="Logo SIAKAD V2" class="w-14 h-14 object-contain shrink-0 drop-shadow">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="border: 1.5px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08); backdrop-filter: blur(6px); color: #ffffff;" aria-label="Logo SIAKAD V2">
+                        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+                            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+                            <path d="M22 10v6"/>
+                        </svg>
+                    </div>
                     <div class="flex flex-col items-start leading-tight text-left">
                         <span class="font-black tracking-[0.3em] text-sm text-white">SIAKAD V2</span>
                         <span class="text-[10px] font-semibold tracking-[0.18em] text-[#c3cee3] uppercase mt-1">Sistem Informasi Akademik</span>
