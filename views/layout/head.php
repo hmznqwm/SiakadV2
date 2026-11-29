@@ -5,9 +5,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=4">
   <link rel="alternate icon" type="image/png" href="assets/img/logo.png?v=4">
   <style>
-    .siakad-logo-box{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px solid rgba(27,42,74,0.38);color:#1b2a4a;transition:all .2s ease}
-    .siakad-logo-box svg{width:22px;height:22px}
-    html.dark .siakad-logo-box{background:transparent;border-color:rgba(255,255,255,0.38);color:#ffffff}
+    .siakad-logo-box{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:transparent;color:#1b2a4a;transition:all .2s ease}
+    .siakad-logo-box svg{width:32px;height:32px}
+    html.dark .siakad-logo-box{background:transparent;color:#ffffff}
   </style>
   <meta name="theme-color" content="#1b2a4a" id="themeColorMeta">
 

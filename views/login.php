@@ -153,9 +153,9 @@
             <div class="blob-float-alt absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-[#3e5c8f]/30 blur-3xl"></div>
 
             <div class="relative z-10 px-10 xl:px-16">
-                <div class="blob-stagger blob-stagger-1 flex items-center gap-3 mb-12 relative -left-1">
-                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="border: 1.5px solid rgba(255,255,255,0.32); background: transparent; color: #ffffff;" aria-label="Logo SIAKAD V2">
-                        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <div class="blob-stagger blob-stagger-1 flex items-center gap-3.5 mb-12 relative -left-1">
+                    <div class="flex items-center justify-center shrink-0 text-white" aria-label="Logo SIAKAD V2">
+                        <svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M22 10L12 5 2 10l10 5 10-5z"/>
                             <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
                             <path d="M22 10v6"/>

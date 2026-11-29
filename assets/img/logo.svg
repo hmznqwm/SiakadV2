@@ -1,14 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
   <style>
-    .box { stroke: rgba(27, 42, 74, 0.45); }
     .cap { stroke: #1b2a4a; }
     @media (prefers-color-scheme: dark) {
-      .box { stroke: rgba(255, 255, 255, 0.45); }
       .cap { stroke: #ffffff; }
     }
   </style>
-  <rect class="box" x="4" y="4" width="56" height="56" rx="14" stroke-width="2.5"/>
-  <path class="cap" d="M50 26L32 17L14 26L32 35L50 26Z" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="cap" d="M21 31V39C21 43 26 46 32 46C38 46 43 43 43 39V31" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="cap" d="M50 26V39" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="cap" d="M22 10L12 5 2 10l10 5 10-5z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="cap" d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="cap" d="M22 10v6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
