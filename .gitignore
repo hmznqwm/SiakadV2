@@ -1,0 +1,21 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Uploaded user files & local migration marker
+uploads/*
+!uploads/.htaccess
+includes/api/uploads/*
+!includes/api/uploads/.htaccess
+includes/.migrated
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+*.sql.bak
